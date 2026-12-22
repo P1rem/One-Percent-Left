@@ -28,8 +28,10 @@ canvas { width:100%; height:auto; display:block; border-radius:14px; background:
 .rain #fx { background:repeating-linear-gradient(105deg,transparent 0 14px,#9fc4ff22 14px 15px); animation:rain .5s linear infinite; }
 .fog #fx { background:radial-gradient(circle at 30% 40%,#cfd6e622,transparent 45%),radial-gradient(circle at 70% 70%,#cfd6e628,transparent 50%); }
 .peeking canvas { box-shadow:0 0 30px #c6f36b66; }
-#ring { position:absolute; top:8px; right:8px; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(var(--accent) var(--turn,360deg),#0007 0); }
+#ring { position:absolute; top:8px; left:8px; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(var(--accent) var(--turn,360deg),#0007 0); }
 #ring b { width:34px; height:34px; border-radius:50%; background:var(--screen); display:grid; place-items:center; }
+#offer { position:absolute; left:8px; right:8px; bottom:8px; margin:0; box-shadow:0 8px 24px #000b; }
+#offer.top { top:8px; bottom:auto; }
 #message { min-height:2.9em; margin:8px 2px; font-size:14px; }
 .pad { display:grid; grid-template-columns:repeat(3,1fr); grid-template-areas:". u ." "l p r" ". d ."; gap:6px; }
 .pad button { margin:0; min-height:48px; }

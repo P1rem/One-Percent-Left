@@ -41,13 +41,13 @@
         <canvas id="map" width="450" height="450" role="img" aria-label="City map"></canvas>
         <div id="fx"></div>
         <div id="ring" hidden><b id="count">3</b></div>
-      </div>
-      <p id="message" aria-live="polite"></p>
       <div class="card" id="offer" hidden>
         <strong id="offerName"></strong>
         <p id="offerText"></p>
         <div class="row"><button class="primary" id="use">Use</button><button id="skip">Walk on</button></div>
       </div>
+      </div>
+      <p id="message" aria-live="polite"></p>
       <div class="pad">
         <button data-dir="up" aria-label="Walk north">▲</button>
         <button data-dir="left" aria-label="Walk west">◀</button>
@@ -63,6 +63,7 @@
       <p id="ending"></p>
       <canvas id="ghost" width="450" height="450" role="img" aria-label="Your route and the best route"></canvas>
       <p class="small legend"><span class="you"></span> your route <span class="best"></span> best route found</p>
+      <p class="small" id="bestStops"></p>
       <dl id="numbers"></dl>
       <button class="primary" id="again">Retry</button>
       <button id="next">Next mode</button>

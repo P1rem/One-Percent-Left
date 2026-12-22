@@ -136,7 +136,9 @@ export function usePlace(run) {
 
 export function score(run) {
   if (!run.won) return 0;
-  return Math.max(0, 1000 + run.battery * 40 + (C.timeLimit - run.time) * 5 + run.cash * 2 - run.peeks * 30);
+  const s = C.score;
+  return Math.max(0, 1000 + Math.min(run.battery, s.batteryCap) * s.battery
+    + (C.timeLimit - run.time) * s.minute + run.cash * s.cash - run.peeks * s.peek);
 }
 
 export function clock(minutes) {

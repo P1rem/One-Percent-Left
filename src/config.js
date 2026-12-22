@@ -11,6 +11,7 @@ export const CONFIG = {
   margin: { daily: 9, blackout: 5, endless: 5 }, // battery the solver must have on arrival
   blackoutBattery: 12,
   endless: { bonus: 5, cap: 30, floor: 10 },
+  score: { batteryCap: 10, battery: 40, minute: 15, cash: 2, peek: 100 },
   chai: { gain: 6, cash: 20, time: 8 },
   stranger: { time: 2 },
   metro: { battery: 2, time: 3 },

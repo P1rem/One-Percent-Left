@@ -29,7 +29,9 @@ export function solve(city, { battery, cash, closed = 'none', need }) {
     const s = queue[k];
     if (s.pos === city.home) {
       bestArrival = Math.max(bestArrival, s.battery);
-      const score = s.battery * 40 + (C.timeLimit - s.time) * 5 + s.cash * 2;
+      const w = C.score;
+      const score = Math.min(s.battery - C.callCost, w.batteryCap) * w.battery
+        + (C.timeLimit - s.time) * w.minute + s.cash * w.cash;
       if (s.battery >= need && score > goalScore) { goal = s; goalScore = score; }
       continue;
     }
@@ -38,11 +40,11 @@ export function solve(city, { battery, cash, closed = 'none', need }) {
       if (n < 0) continue;
       const walked = s.walked + 1;
       const drain = walked % C.drainEvery === 0 ? 1 : 0;
-      push({ ...s, pos: n, walked, time: s.time + 1, battery: s.battery - drain, prev: s });
+      push({ ...s, use: null, pos: n, walked, time: s.time + 1, battery: s.battery - drain, prev: s });
     }
     const place = placeAt(city, s.pos);
     if (!place || place === 'stranger' || place === closed || s.used & BIT[place]) continue;
-    const next = { ...s, used: s.used | BIT[place], prev: s };
+    const next = { ...s, used: s.used | BIT[place], prev: s, use: place };
     if (place === 'chai' && s.cash >= C.chai.cash) {
       push({ ...next, battery: s.battery + C.chai.gain, cash: s.cash - C.chai.cash, time: s.time + C.chai.time });
     } else if (place === 'friend') {
@@ -60,7 +62,11 @@ export function solve(city, { battery, cash, closed = 'none', need }) {
       : `Best arrival is ${bestArrival}%, below the ${need}% required.`;
     return { ok: false, reason, path: [] };
   }
-  const path = [];
-  for (let s = goal; s; s = s.prev) if (path[0] !== s.pos) path.unshift(s.pos);
-  return { ok: true, reason: 'Winnable', path, battery: goal.battery, time: goal.time };
+  const path = [], actions = [];
+  for (let s = goal; s.prev; s = s.prev) {
+    if (s.pos !== s.prev.pos) path.unshift(s.pos);
+    actions.unshift(s.use ? { use: s.use } : { to: s.pos });
+  }
+  path.unshift(city.start);
+  return { ok: true, reason: 'Winnable', path, actions, battery: goal.battery, time: goal.time };
 }

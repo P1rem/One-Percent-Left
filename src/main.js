@@ -9,6 +9,7 @@ import { bindInput } from './input.js';
 const $ = (q) => document.querySelector(q);
 const MODES = ['daily', 'endless', 'blackout'];
 const NAMES = { daily: 'Daily', endless: 'Endless', blackout: 'Blackout' };
+const STOPS = { chai: 'chai stall', metro: 'metro', friend: "friend's flat" };
 const date = todayIST();
 
 let daily = { source: 'saved', scenario: fallbackFor(date) };
@@ -99,6 +100,7 @@ function update() {
   const o = offer(run);
   const open = o && dismissed !== run.pos;
   $('#offer').hidden = !open;
+  $('#offer').classList.toggle('top', Math.floor(run.pos / C.size) > C.size / 2);
   if (open) {
     $('#offerName').textContent = o.name;
     $('#offerText').textContent = o.blocked || o.text;
@@ -172,6 +174,8 @@ function finish() {
   $('#again').textContent = run.mode !== 'endless' ? 'Retry' : run.won ? `Next city (start at ${endlessBattery}%)` : 'New endless run';
   $('#shared').textContent = '';
   drawGhost($('#ghost'), run, run.level.solution.path);
+  const stops = run.level.solution.actions.filter((a) => a.use).map((a) => STOPS[a.use]);
+  $('#bestStops').textContent = `Best route stops: ${stops.join(', ') || 'none'}`;
   show('result');
 }
 

@@ -35,14 +35,9 @@ test('replaying the solver route wins the real game', () => {
   for (const date of dates) {
     const level = buildLevel(date, DEFAULT);
     const run = createRun(level, 'daily');
-    const path = level.solution.path;
-    for (let k = 1; k < path.length && !run.over; k++) {
-      const dir = dirTo(level.city, run.pos, path[k]);
-      if (dir && run.pos !== path[k]) move(run, dir);
-      while (run.pos !== path[k] && usePlace(run));
-      // A use that does not move (chai, friend) shows up as a battery jump.
-      const next = path[k + 1];
-      if (next !== undefined && !dirTo(level.city, run.pos, next)) usePlace(run);
+    for (const step of level.solution.actions) {
+      if (step.use) assert.ok(usePlace(run), `${date}: could not use ${step.use}`);
+      else assert.ok(move(run, dirTo(level.city, run.pos, step.to)));
     }
     assert.ok(run.won, `${date}: ${run.ending}`);
   }
