@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1% Left</title>
+  <meta name="description" content="Get home from college before your phone dies.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔋</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="phone" id="phone">
+    <header class="status">
+      <span id="clock">9:00 PM</span>
+      <span id="cash">Rs 50</span>
+      <span class="batt"><span class="cell"><i id="level"></i></span><b id="battery">15%</b></span>
+    </header>
+
+    <section id="home" class="screen">
+      <h1>1<span>%</span> Left</h1>
+      <p class="lead">Classes are over. Your phone is nearly dead. Get home.</p>
+      <ul class="rules">
+        <li>The city is dark. <b>Peek</b> to see the map, for 2% battery.</li>
+        <li>Walk from memory. Arrows, WASD or swipe.</li>
+        <li>Chai, metro, strangers and friends help, at a price.</li>
+        <li>Reach home by 10 PM with 3% to call your flatmate.</li>
+      </ul>
+      <div class="card today">
+        <small id="source">Loading tonight's city…</small>
+        <strong id="title"></strong>
+        <p id="intro"></p>
+      </div>
+      <button class="primary" data-mode="daily" disabled>Daily City</button>
+      <button data-mode="endless">Endless</button>
+      <button data-mode="blackout">Blackout: one peek</button>
+      <p class="small" id="stats"></p>
+    </section>
+
+    <section id="play" class="screen" hidden>
+      <div class="stage">
+        <canvas id="map" width="450" height="450" role="img" aria-label="City map"></canvas>
+        <div id="fx"></div>
+        <div id="ring" hidden><b id="count">3</b></div>
+      </div>
+      <p id="message" aria-live="polite"></p>
+      <div class="card" id="offer" hidden>
+        <strong id="offerName"></strong>
+        <p id="offerText"></p>
+        <div class="row"><button class="primary" id="use">Use</button><button id="skip">Walk on</button></div>
+      </div>
+      <div class="pad">
+        <button data-dir="up" aria-label="Walk north">▲</button>
+        <button data-dir="left" aria-label="Walk west">◀</button>
+        <button id="peek">Peek −2%</button>
+        <button data-dir="right" aria-label="Walk east">▶</button>
+        <button data-dir="down" aria-label="Walk south">▼</button>
+      </div>
+      <div class="row"><button id="quit">Home screen</button><button id="mute" aria-pressed="false">Sound on</button></div>
+    </section>
+
+    <section id="result" class="screen" hidden>
+      <h2 id="outcome"></h2>
+      <p id="ending"></p>
+      <canvas id="ghost" width="450" height="450" role="img" aria-label="Your route and the best route"></canvas>
+      <p class="small legend"><span class="you"></span> your route <span class="best"></span> best route found</p>
+      <dl id="numbers"></dl>
+      <button class="primary" id="again">Retry</button>
+      <button id="next">Next mode</button>
+      <button id="share">Share result</button>
+      <button id="back">Home screen</button>
+      <p class="small" id="shared" aria-live="polite"></p>
+    </section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

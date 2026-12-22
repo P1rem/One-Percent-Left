@@ -25,10 +25,6 @@ export const FALLBACKS = [
   make('Month end', 'Your wallet is as thin as your battery.', { startCash: 30, closedPlace: 'shop' }),
 ];
 
-export function fallbackFor(date) {
-  return FALLBACKS[hash(date) % FALLBACKS.length];
-}
-
 // Turns untrusted JSON into a safe scenario, or returns null.
 export function validateScenario(raw) {
   if (!raw || typeof raw !== 'object') return null;
@@ -60,4 +56,14 @@ export function buildLevel(seed, scenario, mode = 'daily', battery = scenario.st
     battery, cash: scenario.startCash, closed: scenario.closedPlace, need: C.margin[mode],
   });
   return { city, scenario, solution, battery };
+}
+
+// Some saved scenarios (road works) do not suit every city, so take the first that the solver passes.
+export function fallbackFor(date) {
+  const first = hash(date) % FALLBACKS.length;
+  for (let k = 0; k < FALLBACKS.length; k++) {
+    const scenario = FALLBACKS[(first + k) % FALLBACKS.length];
+    if (buildLevel(date, scenario).solution.ok) return scenario;
+  }
+  return DEFAULT;
 }
