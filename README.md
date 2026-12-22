@@ -3,7 +3,7 @@
 Get home from college before your phone dies. Every look at the map costs battery.
 
 **Play it:** https://one-percent-left.vercel.app
-**Video:** [paste your YouTube link here]
+**Video:** https://youtu.be/3qt-Qmy32os
 
 ## The problem
 
